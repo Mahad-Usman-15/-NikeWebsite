@@ -39,22 +39,19 @@ export default function Chatbot() {
     // };
 
     
-try{
-  const response=await fetch("/api/chat",{
-    method:"POST",
-     headers: { "Content-Type": "application/json" },
-     body: JSON.stringify({ contents: formattedHistory })
-  })
-const data=await response.json()
-console.log(data)
+try {
+  const response = await fetch("/api/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ contents: formattedHistory }),
+  });
 
-}
-
-
-catch(error){
+  const data = await response.json();
+  if (data.message) updataResponse(data.message);
+  else updataResponse("No response from Gemini.");
+} catch (error) {
   console.error(error);
-      updataResponse("Sorry, I'm having trouble responding right now. Please try again later.");
-      console.log("Error")
+  updataResponse("Sorry, I'm having trouble responding right now.");
 }
 
 
@@ -92,14 +89,14 @@ catch(error){
           </div>
         </div>
         {isclick && (
-          <div className="max-w-4xl bg-white flex flex-col items-center justify-between px-4 py-4 rounded-2xl h-[400px] overflow-y-auto scrollbar">
+          <div className="max-w-md bg-white flex flex-col items-center justify-between px-4 py-4 rounded-2xl h-[400px] overflow-y-auto scrollbar">
             <span className="flex flex-row items-center gap-2 w-full">
               <SiChatbot className="fill-blue-900 bg-white px-2 py-2 rounded-3xl h-10 w-10 outline-blue-600 focus:to-blue-300" />
               <h1 className="font-semibold bg-blue-300 rounded-e-3xl rounded-t-3xl px-2 py-2 text-xl">
                 How can I help you?
               </h1>
             </span>
-            <div className="w-full flex-1 overflow-y-auto my-4">
+            <div className="max-w-md flex-1 overflow-y-auto my-4">
               {chathistory
                 .filter(chat => !chat.hideinchat)
                 .map((chat, index) => (
@@ -111,7 +108,8 @@ catch(error){
                         "bg-blue-100 text-blue-800 self-end"
                     }`}
                   >
-                    <p>{chat.text}</p>
+                  
+                    <p className="">{chat.text}</p>
                   </div>
                 ))
               }
